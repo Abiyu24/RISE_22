@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_rise_manufacturer_tree" model="ir.ui.view">
+        <field name="name">rise.manufacturer.tree</field>
+        <field name="model">rise.manufacturer</field>
+        <field name="arch" type="xml">
+            <tree string="Manufacturers">
+                <field name="name"/>
+                <field name="city"/>
+                <field name="sub_city"/>
+                <field name="street"/>
+                <field name="state"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_rise_manufacturer_form" model="ir.ui.view">
+        <field name="name">rise.manufacturer.form</field>
+        <field name="model">rise.manufacturer</field>
+        <field name="arch" type="xml">
+            <form string="Manufacturer">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="city"/>
+                            <field name="sub_city"/>
+                            <field name="street"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_rise_manufacturer" model="ir.actions.act_window">
+        <field name="name">Manufacturers</field>
+        <field name="res_model">rise.manufacturer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu Items -->
+    <!--menuitem id="menu_rise_manufacturer_root" name="Rise Management" sequence="10"/-->
+
+    <menuitem id="menu_rise_manufacturer_main" name="Manufacturers" parent="stock.menu_stock_config_settings"
+              action="action_rise_manufacturer" sequence="10"/>
+</odoo>
